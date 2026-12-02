@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Track Codeforces handles and compare ratings and solved problems.">
+  <title>Codeforces Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script defer src="rating-chart.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Codeforces Tracker</h1>
+      <p>Follow handles and compare their contest ratings and solved problems with yours.</p>
+    </header>
+
+    <section class="settings" aria-label="Handles">
+      <form id="own-form">
+        <label for="own">Your handle</label>
+        <div class="input-row">
+          <input id="own" required maxlength="24" pattern="[A-Za-z0-9_.\-]+" placeholder="Your Codeforces handle">
+          <button>Save</button>
+        </div>
+      </form>
+      <form id="follow-form">
+        <label for="follow">Follow a handle</label>
+        <div class="input-row">
+          <input id="follow" required maxlength="24" pattern="[A-Za-z0-9_.\-]+" placeholder="Another Codeforces handle">
+          <button>Add</button>
+        </div>
+      </form>
+      <p class="hint">Handles are saved in this browser.</p>
+    </section>
+
+    <section aria-labelledby="comparison-heading">
+      <div class="heading-row">
+        <h2 id="comparison-heading">Rating comparison</h2>
+        <button id="refresh" class="secondary" type="button">Refresh data</button>
+      </div>
+      <p id="status" role="status"></p>
+      <figure class="rating-chart" aria-labelledby="chart-heading">
+        <h3 id="chart-heading">Contest rating history</h3>
+        <p id="chart-status"></p>
+        <canvas id="rating-chart" aria-label="Codeforces ratings by contest date" role="img" hidden>
+          Each plotted handle and its latest rating appear below.
+        </canvas>
+        <ul id="chart-legend" class="chart-legend" aria-label="Plotted handles"></ul>
+      </figure>
+      <div id="profiles" class="profiles"></div>
+    </section>
+  </main>
+</body>
+</html>
